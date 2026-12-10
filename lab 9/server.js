@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const mongoose = require("mongoose");
 const courseRouter = require("./routes/courseRouter");
@@ -7,7 +8,7 @@ const app = express();
 app.use(express.json());
 app.use("/api/courses", courseRouter);
 
-const uri = "mongodb+srv://hanatamer1979_db_user:OJYaiH3eh3BPsBuE@cluster0.n7otyco.mongodb.net/";
+const uri = process.env.MONGODB_URI;
 const PORT = 5000;
 
 mongoose
